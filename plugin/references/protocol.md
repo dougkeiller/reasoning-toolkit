@@ -1,7 +1,7 @@
 # Shared protocol for the reasoning toolkit
 
 Every skill in this toolkit follows the same three rules. Read this once per
-session; it applies to all eight.
+session; it applies to every skill in the toolkit.
 
 ## Rule 1 — The working note is the stage gate
 

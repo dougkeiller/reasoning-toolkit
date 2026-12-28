@@ -83,6 +83,31 @@ root causes, not three ways of saying "we ran out of money." For each:
 - **Prevention** — what changes now — and **contingency** — what happens if it
   starts anyway.
 
+### Optional: failure table, for rolling out a workflow
+
+When the plan puts a workflow into use (an AI step in invoicing, intake,
+triage, reporting), the stories above can miss a failure at a single step.
+Add a failure table, from FMEA. Use the workflow's real steps: if the user
+has not listed them, ask for them rather than inventing them. One row per
+step, with
+
+- **How this step could fail** (wrong output, skipped, used outside its
+  scope, a person over-trusts it),
+- **Impact**, **likelihood** and **detectability**, rated low / medium /
+  high on the same three measures Stage 5 uses (poor detectability counts as
+  worse: would anyone notice before the harm lands?),
+- **The control** that would prevent it or catch it, and who owns it.
+
+Rate each step on its own, in its own row. A single rating for the whole
+workflow ("all steps are high impact") hides which step to fix first and
+defeats the point of the table.
+
+The table supplements the stories; it does not replace them. Its rows face
+the same generic-finding cut as everything else: "the model may hallucinate"
+is cut, "the claims step copies the payer code from the prior claim, and no
+one reviews payer codes before submission" stays. Feed the surviving rows
+into Stage 5 alongside the scenarios.
+
 ## Stage 4 — Challenge the assumptions underneath
 
 Pre-mortems surface events; assumptions are what let the events matter. List
@@ -114,7 +139,12 @@ Open with **the one finding that would most change the decision**, stated
 plainly. Not a ranked list — the single thing.
 
 Then the top three to five, each with its early-warning tripwire and who owns
-watching it. Then the assumptions that need evidence before commitment. Then,
+watching it. If you built a failure table, put the whole table in the reply:
+one row for each step, with its impact, likelihood and detectability ratings,
+its control and its owner. Mark the rows rated high impact or poor
+detectability. Do not drop a step or collapse the ratings into one: the user sees
+the reply, not the working note.
+Then the assumptions that need evidence before commitment. Then,
 briefly and honestly, what survived: the parts of the plan that six adversaries
 could not damage. That is real information, and omitting it makes the exercise
 read as reflexive negativity.
@@ -131,7 +161,8 @@ the plan, or change only what gets monitored?
   Cut all of it.
 - **Risk register, not pre-mortem.** A list of things that could go wrong is
   not the same as a story of how it failed. The story is what surfaces the
-  causal chain.
+  causal chain. The optional failure table is a per-step check that runs after
+  the stories, never instead of them.
 - **Missing tripwires.** A risk with no observable early indicator cannot be
   managed, only worried about.
 - **Corrosive output.** The goal is a better decision, not a demonstration that

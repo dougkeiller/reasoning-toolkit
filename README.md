@@ -1,18 +1,24 @@
 # Reasoning Toolkit
 
-Eight decision and reasoning methods for Claude Code, packaged as skills. You don't need to name them: say "poke holes in this", "which of these should we pick", or "I'm stuck", and Claude reaches for the right one.
+Ten decision and reasoning methods for Claude Code, packaged as skills. You don't need to name them: say "poke holes in this", "which of these should we pick", or "I'm stuck", and Claude reaches for the right one.
 
 These aren't prompt templates. Where a method needs independent perspectives, each one runs as a separate subagent that can't see the others. Where it needs arithmetic or logic, it runs real code. And every run writes a dated working note, so a skipped step is visible.
 
-## The eight
+## The ten
+
+**Start a decision**
+
+| Skill | What it does |
+| --- | --- |
+| Decision Triage | Sorts a decision into one of nine kinds and runs that kind's method, so research and scoring go only where they pay. |
 
 **Pressure-test a decision**
 
 | Skill | What it does |
 | --- | --- |
 | Decision Matrix | Weighted scoring against a do-nothing baseline, then real sensitivity analysis: drop-one checks, weight-flip thresholds and a 20,000-draw Monte Carlo. Tells you whether the winner survives different priorities. |
-| Devil's Advocate | Six independent adversaries plus a Klein pre-mortem, looking for the failure that optimism is hiding. |
-| Formal Logic | Runs the Z3 solver on an argument. When it fails, you get a concrete counterexample. |
+| Devil's Advocate | Six independent adversaries plus a Klein pre-mortem, looking for the failure that optimism is hiding. For a workflow rollout, an optional table rates how each step could fail. |
+| Formal Logic | Runs the Z3 solver on an argument. When it fails, you get a concrete counterexample. Arguments that are only probably true get a Toulmin layout: claim, grounds, warrant, backing, qualifier, rebuttals. |
 | Hindsight | A post-mortem in which a cold reader judges the decision without being told the outcome, to separate a bad call from bad luck. |
 
 **Break a stuck loop**
@@ -23,6 +29,12 @@ These aren't prompt templates. Where a method needs independent perspectives, ea
 | Chain of Thought | Each step must quote the previous step's output, so no leap is silently bridged. |
 | Graph of Thought | Branches into genuinely different approaches, scores them on a rubric fixed in advance, and merges the best parts. |
 | Context Switcher | Each stakeholder's view, developed by a separate agent that can't see the others. |
+
+**Structure a contested idea**
+
+| Skill | What it does |
+| --- | --- |
+| Reflective Analysis | Paul Rosenbloom's 2026 method: separates what everyone accepts about a concept from what is still disputed, then maps the field on a few core distinctions. |
 
 ## Install
 
@@ -43,11 +55,13 @@ Each run writes `reasoning-notes/YYYY-MM-DD-<subject>-<tool>.md` in the folder o
 
 ## Version
 
+0.6.0 (2026-12-27). Adds Decision Triage and Reflective Analysis, a failure table in Devil's Advocate, and a Toulmin stage in Formal Logic. Nothing in the plugin needs an API key.
+
 0.3.0 (2026-11-10). Decision Matrix now requires a baseline option (set `"baseline": null` to opt out; older specs without the key are refused), anchors each scale before weights are set, screens must-haves first, and adds an equal-weights check.
 
 ## Origin
 
-Modelled on the eight tools at reasoning.services, rebuilt as local skills. The companion [research-toolkit](https://github.com/dougkeiller/research-toolkit) uses Decision Matrix for its shortlist cut.
+Modelled on the eight tools at reasoning.services, rebuilt as local skills. Reflective Analysis follows Rosenbloom, *MetaScientia* 2026 (arXiv 2611.38269). The companion [research-toolkit](https://github.com/dougkeiller/research-toolkit) uses Decision Matrix for its shortlist cut.
 
 ## Engines without script files
 

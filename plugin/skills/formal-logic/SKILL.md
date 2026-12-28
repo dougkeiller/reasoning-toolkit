@@ -4,15 +4,17 @@ description: >
   Check whether an argument's conclusion actually follows from its premises,
   using a real solver that returns a verdict plus a concrete counterexample
   rather than an opinion. Use on any argument whose validity carries
-  consequences: eligibility and qualification rules, contract and policy logic,
-  compliance determinations, "if X then we must Y" reasoning, scheduling and
-  ordering constraints, board or investment cases, anything where a conclusion
-  is being presented as forced by the facts. Also use when two people apply the
-  same rules and reach different answers, or when a conclusion feels wrong but
-  the argument sounds airtight. Trigger on "does this follow", "is this
-  argument valid", "check the logic", "prove this", "these rules seem to
-  contradict", "does the policy actually say that", "am I entitled to", "is
-  this reasoning sound", "find the flaw in this argument".
+  consequences: eligibility and qualification rules, contract and policy
+  logic, compliance determinations, "if X then we must Y" reasoning, anything
+  where a conclusion is being presented as forced by the facts. Also use when
+  two people apply the same rules and reach different answers, or when a
+  conclusion feels wrong but the argument sounds airtight. Trigger on "does
+  this follow", "is this argument valid", "check the logic", "prove this",
+  "these rules seem to contradict", "does the policy actually say that", "am I
+  entitled to", "does this argument hold up", "does this reasoning hold up".
+  Also lays out arguments that are only probably true (a vendor's ROI claim, a
+  business case, a recommendation memo) with Toulmin's model: "does this claim
+  hold up", "what is this case resting on".
 ---
 
 # Formal Logic
@@ -43,8 +45,10 @@ Write the argument into the note as given, then separate it:
   can turn an invalid argument valid, and that is itself the finding: "this
   works only if you also accept X."
 
-If there is no clear conclusion, or the "argument" is a set of considerations
-rather than a derivation, say so and stop. Not everything is an entailment.
+If there is no clear conclusion, say so and stop. If the "argument" is a set
+of considerations, or its force lies in probability and degree rather than
+strict derivation ("these three clients cut denials 30%, so you will too"),
+it is not an entailment: say so and go to Stage 6 instead of Stages 2–5.
 
 ## Stage 2 — Build the dictionary
 
@@ -133,6 +137,39 @@ carry force that logic does not capture — probability, degree, cost,
 reasonableness. If the argument's real weight lives there, say so plainly
 rather than letting a clean verdict overstate what was tested.
 
+## Stage 6 — Arguments that are only probably true (Toulmin)
+
+Most business arguments are not meant to be strictly valid, and a "not
+entailed" verdict on them says little. For these, and for any argument whose
+Stage 5 says its real weight lies in probability or degree, lay it out with
+Stephen Toulmin's model (*The Uses of Argument*, 1958) in the note:
+
+| Part | Question | Example: "the vendor's agent will cut our claim denials 30%" |
+|---|---|---|
+| Claim | What is being asserted? | Denials fall 30% here |
+| Grounds | What evidence is offered? | Three case studies |
+| Warrant | Why does that evidence support this claim? Usually unstated | Our payer mix and workflow resemble theirs |
+| Backing | What supports the warrant? | Nothing offered |
+| Qualifier | How strong is the claim, as stated and as warranted? | Stated as certain; warranted as "possibly" |
+| Rebuttals | Under what conditions would it fail? | Different payers; denials driven by coding, not documentation |
+
+Then report:
+
+- **The warrant, written out.** It is usually the weakest part and almost
+  never stated. If the user would not sign the warrant as written, the
+  argument fails there.
+- **Qualifier mismatch.** Where the claim is stated more strongly than its
+  grounds and warrant allow, say what qualifier the evidence actually
+  supports.
+- **The rebuttal to check first,** and the evidence that would settle it. If
+  it can be tested cheaply, that test is the recommendation.
+
+Fill only what the argument contains: a missing warrant or backing is a
+finding, not a gap to fill with a plausible one. The evidence that Toulmin
+layouts improve judgment is thin (a writing trial, and uncontrolled studies
+of the related argument-mapping method); use it to make a claim checkable,
+not as proof it is sound.
+
 ## Failure modes
 
 - **Verdict without dictionary.** Unfalsifiable by the reader. Always show it.
@@ -140,6 +177,10 @@ rather than letting a clean verdict overstate what was tested.
   valid. Check that no premise restates the conclusion.
 - **Validity mistaken for truth.** State the distinction every time.
 - **Over-formalising.** Arguments that are really about magnitude or judgement
-  do not belong here. Say so instead of forcing them.
+  do not belong in the solver. Say so and lay them out with Stage 6 instead of
+  forcing them.
+- **Inventing the warrant.** In Stage 6, writing the strongest warrant you
+  can think of rather than the one the argument needs. Write the warrant the
+  argument depends on, then ask whether anyone has backed it.
 - **Ignoring the consistency check.** Running entailment on contradictory
   premises produces a meaningless "valid."
