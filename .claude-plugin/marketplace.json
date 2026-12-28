@@ -11,8 +11,8 @@
     {
       "name": "reasoning-toolkit",
       "source": "./plugin",
-      "version": "0.6.0",
-      "description": "Ten decision and reasoning skills, including a decision triage and a decision matrix with real sensitivity analysis",
+      "version": "0.6.1",
+      "description": "Ten reasoning methods for hard decisions and problems, informed by a research review. Compare options, stress-test plans, check arguments and get unstuck.",
       "keywords": [
         "decision",
         "reasoning",

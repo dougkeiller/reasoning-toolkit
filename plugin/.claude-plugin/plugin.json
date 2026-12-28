@@ -1,7 +1,7 @@
 {
   "name": "reasoning-toolkit",
-  "version": "0.6.0",
-  "description": "Ten structured reasoning methods that force rigour rather than describe it: a decision triage that picks the method, independent-subagent perspectives, solver-backed logic, real sensitivity analysis, and reflective analysis for mapping contested concepts.",
+  "version": "0.6.1",
+  "description": "Ten reasoning methods for hard decisions and problems, informed by a research review. Compare options, stress-test plans, check arguments and get unstuck.",
   "author": {
     "name": "Doug Keiller"
   },
