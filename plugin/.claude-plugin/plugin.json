@@ -1,7 +1,7 @@
 {
   "name": "reasoning-toolkit",
-  "version": "0.3.2",
-  "description": "Eight structured reasoning methods that force rigour rather than describe it: independent-subagent perspectives, solver-backed logic, and real sensitivity analysis.",
+  "version": "0.6.0",
+  "description": "Ten structured reasoning methods that force rigour rather than describe it: a decision triage that picks the method, independent-subagent perspectives, solver-backed logic, real sensitivity analysis, and reflective analysis for mapping contested concepts.",
   "author": {
     "name": "Doug Keiller"
   },
