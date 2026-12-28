@@ -55,6 +55,8 @@ Each run writes `reasoning-notes/YYYY-MM-DD-<subject>-<tool>.md` in the folder o
 
 ## Version
 
+0.6.1 (2026-12-27). Shorter plugin description; the skills are unchanged.
+
 0.6.0 (2026-12-27). Adds Decision Triage and Reflective Analysis, a failure table in Devil's Advocate, and a Toulmin stage in Formal Logic. Nothing in the plugin needs an API key.
 
 0.3.0 (2026-11-10). Decision Matrix now requires a baseline option (set `"baseline": null` to opt out; older specs without the key are refused), anchors each scale before weights are set, screens must-haves first, and adds an equal-weights check.
